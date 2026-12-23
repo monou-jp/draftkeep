@@ -1,0 +1,22 @@
+{
+  "name": "draftkeep",
+  "version": "1.0.0",
+  "description": "書きかけのフォームを自動で保存し、あとから戻せるライブラリ",
+  "main": "draftkeep.js",
+  "unpkg": "draftkeep.min.js",
+  "jsdelivr": "draftkeep.min.js",
+  "files": [
+    "draftkeep.js",
+    "draftkeep.min.js"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/monou-jp/draftkeep.git"
+  },
+  "homepage": "https://monou-jp.github.io/draftkeep/",
+  "author": "門王 (https://monou.jp)",
+  "license": "BSD-3-Clause"
+}
