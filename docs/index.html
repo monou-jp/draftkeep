@@ -1,78 +1,365 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DraftKeep | 書きかけのフォームを自動で保存し、あとから戻せるライブラリ</title><meta name="description" content="ブラウザが落ちたとき、誤って閉じたとき、ログインが切れたときに、入力内容を戻せます。日報や報告書のような長いフォーム向けです。共有端末での使用を考え、利用者ごとの分離と保存期限を備えています。"><link rel="canonical" href="https://monou-jp.github.io/draftkeep/">
-<meta property="og:type" content="website"><meta property="og:title" content="DraftKeep | 書きかけのフォームを自動で保存し、あとから戻せるライブラリ"><meta property="og:description" content="ブラウザが落ちたとき、誤って閉じたとき、ログインが切れたときに、入力内容を戻せます。日報や報告書のような長いフォーム向けです。共有端末での使用を考え、利用者ごとの分離と保存期限を備えています。"><meta property="og:url" content="https://monou-jp.github.io/draftkeep/"><meta property="og:image" content="https://monou-jp.github.io/draftkeep/img/og.png"><meta name="twitter:card" content="summary_large_image">
+<title>DraftKeep | 書きかけのフォームを自動で保存し、あとから戻せるライブラリ</title>
+<meta name="description" content="ブラウザが落ちたとき、誤って閉じたとき、ログインが切れたときに、フォームの入力内容を戻せる JavaScript ライブラリ。属性を1つ付けるだけ。共有端末向けに利用者ごとの分離と保存期限を備えています。">
+<link rel="canonical" href="https://monou-jp.github.io/draftkeep/">
+<meta property="og:type" content="website"><meta property="og:title" content="DraftKeep | 書きかけのフォームを自動で保存し、あとから戻せるライブラリ"><meta property="og:description" content="ブラウザが落ちたとき、誤って閉じたとき、ログインが切れたときに、フォームの入力内容を戻せます。"><meta property="og:url" content="https://monou-jp.github.io/draftkeep/"><meta property="og:image" content="https://monou-jp.github.io/draftkeep/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <style>
-:root{--ink:#1b2a36;--sub:#526371;--line:#d3dbe2;--soft:#f3f6f8;--key:#0b5c7a}*{box-sizing:border-box}html{scroll-padding-top:1rem}
-body{margin:0;color:var(--ink);background:#fff;font:16px/1.8 "Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif}.w{max-width:72rem;margin:0 auto;padding:0 1.25rem}
-.top{background:var(--key);color:#fff;padding:2.75rem 0 2.25rem}.top h1{margin:0;font:700 2.5rem/1.2 Consolas,Menlo,monospace}.top p{margin:.6rem 0 0;max-width:46em}.top .t{font-size:1.2rem;font-weight:700}.top .meta{font-size:.92rem;opacity:.9}.top nav{margin-top:1rem;display:flex;flex-wrap:wrap;gap:.4rem 1.4rem}.top a{color:#fff}
-.lay{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:2.5rem}.toc{position:sticky;top:1rem;align-self:start;margin-top:3rem;display:flex;flex-direction:column;gap:.35rem;font-size:.95rem}.toc a,main a,footer a{color:var(--key)}.toc a{text-decoration:none}.toc a:hover{text-decoration:underline}
-h2{font-size:1.45rem;line-height:1.4;margin:3rem 0 .9rem}li{margin:.3rem 0}pre{margin:0;padding:.8rem 1rem;background:#16222c;color:#e8eef3;overflow:auto;border-radius:.45rem;font:.88rem/1.7 Consolas,Menlo,monospace}code{font-family:Consolas,Menlo,monospace}:not(pre)>code{background:var(--soft);padding:.1em .35em;border-radius:.25em;overflow-wrap:anywhere}
-.scroll,.shot{overflow-x:auto}.flow{width:100%;min-width:42rem;display:block}figure{margin:0 0 2rem}figcaption{font-weight:700;margin-bottom:.5rem}.shot img{display:block;max-width:100%;height:auto}
-dl{margin:0;border-top:1px solid var(--line)}dl div{display:grid;grid-template-columns:14rem 1fr;gap:1rem;padding:.65rem 0;border-bottom:1px solid var(--line)}dt{font-weight:700}dd{margin:0}.cmds p{margin:0 0 .3rem}.cmds>div{margin-bottom:1.1rem}
-footer{margin-top:4rem!important;padding-top:1.5rem!important;padding-bottom:2.5rem!important;border-top:1px solid var(--line);color:var(--sub)}a:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
-@media(max-width:52rem){.lay{display:block}.toc{position:static;margin-top:1.5rem;flex-direction:row;flex-wrap:wrap;gap:.3rem 1rem}dl div{grid-template-columns:1fr;gap:0}.shot img{max-width:none;width:46rem}.top h1{font-size:2rem}}
-.demo{border:1px solid var(--line);border-radius:.5rem;margin:0 0 1.5rem;overflow:hidden}.demo>div{padding:1.25rem}.demo>.live{border-top:1px solid var(--line)}
-.demo p{margin:.2rem 0 .8rem}.demo>div>:last-child{margin-bottom:0}
-table{border-collapse:collapse;width:100%;font-size:.95rem;margin:0 0 1rem}th,td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}th{background:var(--soft)}
-.scroll{overflow-x:auto}.live label{display:block;margin:0 0 .8rem;font-weight:700}.live input:not([type=checkbox]):not([type=file]):not([type=hidden]):not(.warekiinput-pick),.live textarea,.live select{display:block;width:100%;max-width:26rem;font:inherit;padding:.45rem .6rem;border:1px solid #8a95a3;border-radius:.35rem;background:#fff;color:inherit}
-.live input,.live textarea,.live select{font-weight:400!important}.chips{margin-top:.9rem}.live textarea{max-width:none}.live fieldset{border:1px solid var(--line);border-radius:.35rem;margin:0 0 .8rem}.live fieldset label{display:inline-block;font-weight:400;margin-right:1rem}
-.live [aria-invalid=true]{border-color:#b3261e!important}
-.live>button,.live form>button,.ctl button,.chips button{font:inherit;padding:.4rem 1rem;border:1px solid var(--key);background:var(--key);color:#fff;border-radius:.35rem;cursor:pointer;margin:0 .3rem .4rem 0}.chips button,.ctl button{background:#fff;color:var(--key)}
-button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
-.ctl{display:flex;flex-wrap:wrap;gap:.3rem 1rem;align-items:end;margin-top:1rem!important}.ctl label{margin:0}.err{color:#b3261e;font-weight:700}
-output{display:block;white-space:pre-wrap;font-family:Consolas,Menlo,monospace;font-size:.9rem}
-.sheet{border:1px dashed var(--line);padding:1rem;margin-top:.8rem}
-.demo pre{border-radius:0}.start li{margin:.8rem 0}
-.demo h3{font-size:1.15rem;margin:0 0 .3rem}.demo .flow{min-width:0}.live .sheet button,.live li button{font:inherit;padding:.25rem .8rem;border:1px solid var(--key);background:#fff;color:var(--key);border-radius:.35rem;cursor:pointer}
-.top h1{font-family:inherit}.shot.js img{border:1px solid var(--line);border-radius:.5rem}.shot.js img{max-width:100%;width:auto}</style>
-<script>document.addEventListener('DOMContentLoaded',function(){document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();DraftKeep.get(this).clear();document.querySelector('[data-draftkeep-status]').textContent='送信したものとして、下書きを消しました'});});</script>
-<script src="draftkeep.js" defer></script></head><body>
-<header class="top"><div class="w"><h1>DraftKeep</h1><p class="t">書きかけのフォームを自動で保存し、あとから戻せるライブラリ</p><p>ブラウザが落ちたとき、誤って閉じたとき、ログインが切れたときに、入力内容を戻せます。日報や報告書のような長いフォーム向けです。共有端末での使用を考え、利用者ごとの分離と保存期限を備えています。</p><p class="meta">依存ライブラリなし / 1ファイル（圧縮版 約10KB） / BSD 3-Clause</p><nav><a href="#demo">この場で試す</a><a href="https://github.com/monou-jp/draftkeep">GitHub</a><a href="draftkeep.min.js" download>圧縮版をダウンロード</a></nav></div></header>
-<div class="w lay"><nav class="toc" aria-label="目次"><a href="#use">こんなときに</a><a href="#flow">使い方の流れ</a><a href="#demo">試す</a><a href="#screen">画面の例</a><a href="#feat">できること</a><a href="#start">導入のしかた</a><a href="#options">指定できる項目</a><a href="#api">JavaScript から使う</a><a href="#notes">注意点</a><a href="#env">動作環境</a></nav><main>
-<h2 id="use">こんなときに</h2><ul><li>長い報告書を書いている途中で、ログインが切れてしまう</li><li>誤ってタブを閉じ、日報を最初から書き直した</li><li>共有の端末で、ほかの人の下書きが出ないようにしたい</li><li>今あるフォームに、下書き保存を後付けしたい</li></ul>
-<h2 id="flow">使い方の流れ</h2><div class="scroll"><img class="flow" src="img/flow.svg" alt="読み込む（draftkeep.js を置き、script を1行足す） → 名前を付ける（form に保存名・利用者・期限を書く） → 戻せる（次に開いたとき、続きから入力できる）"></div>
-<h2 id="demo">試す</h2><section class="demo"><div><h3>日報の下書き</h3><p>何か入力してからページを再読み込みすると、戻すかどうかを聞きます。</p></div><div class="live"><form id="f" data-draftkeep="demo-nippo" data-draftkeep-ttl="1h">
-  <label>現場名<input name="site"></label>
-  <label>区分<select name="kind"><option>定期点検</option><option>修理</option><option>打合せ</option></select></label>
-  <fieldset><legend>使用した道具</legend>
-    <label><input type="checkbox" name="tool" value="脚立"> 脚立</label>
-    <label><input type="checkbox" name="tool" value="発電機"> 発電機</label></fieldset>
-  <label>作業内容<textarea name="report" rows="4"></textarea></label>
-  <label>社内メモ（保存しない欄）<input name="memo" data-draftkeep-ignore></label>
-  <button>送信</button>
-</form>
-<p data-draftkeep-status="demo-nippo" aria-live="polite"></p>
-<p class="ctl"><button type="button" onclick="location.reload()">再読み込みして試す</button></p></div><pre><code>&lt;form id=&quot;f&quot; data-draftkeep=&quot;demo-nippo&quot; data-draftkeep-ttl=&quot;1h&quot;&gt;
-  &lt;label&gt;現場名&lt;input name=&quot;site&quot;&gt;&lt;/label&gt;
-  &lt;label&gt;区分&lt;select name=&quot;kind&quot;&gt;&lt;option&gt;定期点検&lt;/option&gt;&lt;option&gt;修理&lt;/option&gt;&lt;option&gt;打合せ&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
-  &lt;fieldset&gt;&lt;legend&gt;使用した道具&lt;/legend&gt;
-    &lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;tool&quot; value=&quot;脚立&quot;&gt; 脚立&lt;/label&gt;
-    &lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;tool&quot; value=&quot;発電機&quot;&gt; 発電機&lt;/label&gt;&lt;/fieldset&gt;
-  &lt;label&gt;作業内容&lt;textarea name=&quot;report&quot; rows=&quot;4&quot;&gt;&lt;/textarea&gt;&lt;/label&gt;
-  &lt;label&gt;社内メモ（保存しない欄）&lt;input name=&quot;memo&quot; data-draftkeep-ignore&gt;&lt;/label&gt;
+:root{--ink:#1b2a36;--sub:#526371;--line:#d3dbe2;--soft:#f3f6f8;--key:#0b5c7a;--key2:#084760;--warn:#d9a400;--card:#fff;--bg:#fff}
+*{box-sizing:border-box}html{scroll-padding-top:1rem;scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.85 "Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;-webkit-text-size-adjust:100%}
+a{color:var(--key)}img{max-width:100%;height:auto}
+.w{max-width:72rem;margin:0 auto;padding:0 16px}
+code{font-family:Consolas,Menlo,monospace;font-size:.92em}:not(pre)>code{background:var(--soft);padding:.1em .35em;border-radius:.25em;overflow-wrap:anywhere}
+pre{margin:0 0 1rem;padding:.9rem 1rem;background:#16222c;color:#e8eef3;overflow:auto;border-radius:.5rem;font:.88rem/1.7 Consolas,Menlo,monospace}
+pre .c{color:#8fb3c7}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
+
+/* ヒーロー */
+.hero{position:relative;color:#fff;background:#0b3d52;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:url(img/hero.jpg) center/cover no-repeat;opacity:.35}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,45,61,.96) 0%,rgba(8,45,61,.85) 45%,rgba(8,45,61,.35) 100%)}
+.hero .w{position:relative;z-index:1;padding-top:3.5rem;padding-bottom:3.5rem}
+.brand{display:flex;align-items:center;gap:.6rem;font-weight:700;letter-spacing:.02em}.brand img{width:2rem;height:2rem}
+.hero h1{font-size:clamp(1.8rem,4.6vw,2.9rem);line-height:1.35;margin:1.4rem 0 .8rem;max-width:20em}
+.hero .lead{font-size:1.08rem;max-width:36em;margin:0 0 1.6rem;opacity:.95}
+.cta{display:flex;flex-wrap:wrap;gap:.7rem}
+.btn{display:inline-block;padding:.6rem 1.3rem;border-radius:.4rem;font-weight:700;text-decoration:none;border:2px solid #fff}
+.btn.p{background:#fff;color:var(--key2)}.btn.s{color:#fff}
+.hero .meta{margin:1.4rem 0 0;font-size:.9rem;opacity:.85}
+.credit{position:absolute;right:16px;bottom:.4rem;z-index:1;font-size:.72rem;opacity:.75;color:#fff}.credit a{color:#fff}
+
+/* ナビ */
+.toc{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.toc .w{display:flex;gap:1.2rem;overflow-x:auto;white-space:nowrap;padding-top:.55rem;padding-bottom:.55rem;font-size:.92rem}
+.toc a{text-decoration:none;color:var(--sub)}.toc a:hover{color:var(--key)}
+
+/* セクション */
+section{padding:3.5rem 0 0}
+h2{font-size:clamp(1.4rem,3vw,1.75rem);line-height:1.4;margin:0 0 .4rem}
+.kicker{color:var(--key);font-weight:700;font-size:.85rem;letter-spacing:.08em;margin:0}
+.intro{color:var(--sub);margin:0 0 1.6rem;max-width:44em}
+h3{font-size:1.1rem;margin:0 0 .4rem;line-height:1.5}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:1.2rem 1.3rem}
+.card p{margin:0;color:var(--sub)}
+.ico{display:inline-grid;place-items:center;width:2.4rem;height:2.4rem;border-radius:50%;background:#eef5f8;color:var(--key);margin-bottom:.6rem}
+.ico svg{width:1.3rem;height:1.3rem}
+.pain .card{border-left:4px solid #b3261e}.pain .card h3{color:#7a1f19}
+.uses .card{display:flex;flex-direction:column;gap:.3rem}.uses .tag{font-size:.8rem;color:var(--key);font-weight:700}
+.figure{border:1px solid var(--line);border-radius:.6rem;padding:1rem;background:#fff;overflow-x:auto}
+.figure img{display:block;min-width:40rem;width:100%}
+.shots{display:grid;gap:1.6rem 1.2rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr))}
+.shots figure{margin:0}.shots img{display:block;border:1px solid var(--line);border-radius:.5rem}.shots figcaption{font-size:.92rem;color:var(--sub);margin-top:.4rem}
+
+/* デモ */
+.demo{display:grid;gap:1.2rem;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}
+.live{border:1px solid var(--line);border-radius:.6rem;padding:1.3rem;background:#fff}
+.live label{display:block;margin:0 0 .8rem;font-weight:700}
+.live input:not([type=checkbox]),.live textarea,.live select{display:block;width:100%;font:inherit;font-weight:400;padding:.45rem .6rem;border:1px solid #8a95a3;border-radius:.35rem;background:#fff;color:inherit;margin-top:.2rem}
+.live fieldset{border:1px solid var(--line);border-radius:.35rem;margin:0 0 .8rem}.live fieldset label{display:inline-block;font-weight:400;margin-right:1rem}
+.live form>button,.ctl button{font:inherit;padding:.4rem 1rem;border:1px solid var(--key);background:var(--key);color:#fff;border-radius:.35rem;cursor:pointer;margin:0 .3rem .4rem 0}
+.ctl button{background:#fff;color:var(--key)}
+.status{color:var(--sub);font-size:.92rem;min-height:1.8em;margin:.3rem 0}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0 0 1rem}.steps li{counter-increment:s;position:relative;padding-left:2.4rem;margin:0 0 .6rem}
+.steps li::before{content:counter(s);position:absolute;left:0;top:.1rem;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--key);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.9rem}
+
+/* 表 */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.94rem;margin:0 0 1.2rem}th,td{border:1px solid var(--line);padding:.5rem .65rem;text-align:left;vertical-align:top}th{background:var(--soft);white-space:nowrap}
+td:first-child{white-space:nowrap}
+.tabs{display:flex;gap:.4rem;margin:0 0 .6rem;flex-wrap:wrap}.tabs button{font:inherit;font-size:.9rem;padding:.3rem .9rem;border:1px solid var(--line);background:#fff;border-radius:999px;cursor:pointer;color:var(--sub)}
+.tabs button[aria-selected=true]{background:var(--key);border-color:var(--key);color:#fff}
+.ex a{display:block;text-decoration:none;color:inherit;height:100%}.ex a:hover{border-color:var(--key)}.ex h3{color:var(--key)}
+.note{background:#fff8e1;border:1px solid #f0d58a;border-radius:.5rem;padding:.9rem 1.1rem;margin:0 0 1rem}
+details{border:1px solid var(--line);border-radius:.5rem;padding:.7rem 1rem;margin:0 0 .6rem;background:#fff}summary{cursor:pointer;font-weight:700}details p{margin:.5rem 0 0}
+ul.check{list-style:none;padding:0}ul.check li{padding-left:1.6rem;position:relative;margin:.35rem 0}ul.check li::before{content:"";position:absolute;left:.2rem;top:.55rem;width:.75rem;height:.4rem;border-left:3px solid #1e7a46;border-bottom:3px solid #1e7a46;transform:rotate(-45deg)}
+footer{margin-top:4.5rem;padding:2rem 0 3rem;border-top:1px solid var(--line);color:var(--sub);font-size:.92rem}footer p{margin:.2rem 0}
+@media(max-width:52rem){.demo{grid-template-columns:minmax(0,1fr)}.hero::after{background:rgba(8,45,61,.88)}}
+</style>
+<script src="draftkeep.js" defer></script>
+</head><body>
+
+<header class="hero">
+  <div class="w">
+    <div class="brand"><img src="img/icon.svg" alt="" width="32" height="32">DraftKeep</div>
+    <h1>書きかけのフォームを、<br>もう失わない。</h1>
+    <p class="lead">DraftKeep は、フォームの入力内容をブラウザに自動で保存し、ページが閉じてしまっても続きから入力できるようにする JavaScript ライブラリです。今あるフォームに <code style="background:rgba(255,255,255,.15);color:#fff">data-draftkeep</code> を付けるだけで動きます。</p>
+    <div class="cta"><a class="btn p" href="#demo">この場で試す</a><a class="btn s" href="#start">導入のしかた</a><a class="btn s" href="https://github.com/monou-jp/draftkeep">GitHub</a></div>
+    <p class="meta">依存ライブラリなし ／ 1ファイル（圧縮版 約12KB） ／ サーバー不要 ／ BSD 3-Clause</p>
+  </div>
+  <p class="credit">Photo: <a href="https://unsplash.com/@silverkblack?utm_source=draftkeep&amp;utm_medium=referral">Vitaly Gariev</a> / <a href="https://unsplash.com/photos/person-typing-on-a-laptop-at-a-wooden-desk-tnikNZcsQjk?utm_source=draftkeep&amp;utm_medium=referral">Unsplash</a></p>
+</header>
+
+<nav class="toc" aria-label="目次"><div class="w"><a href="#problem">解決できること</a><a href="#uses">用途</a><a href="#how">しくみ</a><a href="#demo">試す</a><a href="#features">機能</a><a href="#start">導入</a><a href="#options">設定</a><a href="#api">JavaScript</a><a href="#examples">使用例</a><a href="#security">安全性</a><a href="#faq">よくある質問</a></div></nav>
+
+<main class="w">
+
+<section id="problem">
+  <p class="kicker">PROBLEM</p>
+  <h2>こんなこと、ありませんか</h2>
+  <p class="intro">長いフォームほど、入力の途中で失ったときの負担は大きくなります。書き直しは時間がかかるうえ、2回目は内容が雑になりがちです。</p>
+  <div class="grid pain">
+    <div class="card"><h3>ログインが切れて、送信できなかった</h3><p>報告書を30分かけて書き、送信したらログイン画面に。戻ると入力欄は空っぽ。</p></div>
+    <div class="card"><h3>誤ってタブを閉じた</h3><p>別の資料を見ようとして、日報のタブを閉じてしまった。最初から書き直し。</p></div>
+    <div class="card"><h3>ブラウザや端末が落ちた</h3><p>更新プログラムの再起動、電池切れ、回線の切断で、入力中の内容が消えた。</p></div>
+    <div class="card"><h3>共有端末で、人の下書きが見える</h3><p>受付や現場のPCを何人かで使うので、下書き保存を入れると他の人の入力が出てしまう。</p></div>
+  </div>
+</section>
+
+<section id="solve">
+  <p class="kicker">SOLUTION</p>
+  <h2>DraftKeep で解決できること</h2>
+  <div class="grid">
+    <div class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg></span><h3>入力したそばから自動保存</h3><p>入力が止まって0.6秒後、タブを切り替えたとき、ページを離れるときに保存します。保存ボタンはいりません。</p></div>
+    <div class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></span><h3>確認してから戻す</h3><p>次に開いたとき「続きから入力する」かを聞きます。勝手に混ぜないので、新しく書きたいときも安心です。</p></div>
+    <div class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.7.8 2.8 2.5 3 5.2"/></svg></span><h3>利用者ごとに分ける</h3><p>利用者IDを渡せば、同じ端末でも人ごとに下書きが分かれます。ログアウト時にまとめて消せます。</p></div>
+    <div class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><h3>保存しないものは保存しない</h3><p>パスワード、カード番号、ワンタイムコード、ファイル、hidden 項目は保存しません。期限を過ぎれば消えます。</p></div>
+  </div>
+</section>
+
+<section id="uses">
+  <p class="kicker">USE CASES</p>
+  <h2>用途</h2>
+  <p class="intro">入力に時間がかかるフォーム、やり直しの負担が大きいフォームに向いています。</p>
+  <div class="grid uses">
+    <div class="card"><span class="tag">業務システム</span><h3>日報・作業報告・点検記録</h3><p>現場から戻って長文を書く画面。ログインの期限切れによる消失を防ぎます。</p></div>
+    <div class="card"><span class="tag">申請・届出</span><h3>経費精算・休暇申請・各種申込</h3><p>明細行を増やすフォームにも対応。行の数も含めて戻せます。</p></div>
+    <div class="card"><span class="tag">Webサイト</span><h3>お問い合わせ・応募フォーム</h3><p>スマートフォンで別アプリに切り替えたあと、ページが再読み込みされても続きから書けます。</p></div>
+    <div class="card"><span class="tag">共有端末</span><h3>受付・病院・店舗・工場のPC</h3><p>利用者ごとの分離と短い保存期限で、ほかの人の入力が見えないようにできます。</p></div>
+    <div class="card"><span class="tag">CMS・管理画面</span><h3>お知らせ・記事の編集</h3><p>編集画面ごとに保存名を変え（<code>news-125</code> など）、記事ごとに下書きを分けられます。</p></div>
+  </div>
+</section>
+
+<section id="how">
+  <p class="kicker">HOW IT WORKS</p>
+  <h2>しくみ</h2>
+  <p class="intro">入力内容は <strong>利用者のブラウザの中（localStorage）だけ</strong> に保存し、サーバーには送りません。サーバー側の改修やデータベースは不要です。</p>
+  <div class="figure"><img src="img/lifecycle.svg" alt="入力すると自動で保存し、ページが閉じてももう一度開くと「続きから入力しますか」と聞く。続きから入力でき、送信すると下書きは消える。期限を過ぎた下書きは自動で消える。" width="960" height="330"></div>
+</section>
+
+<section id="demo">
+  <p class="kicker">TRY IT</p>
+  <h2>この場で試す</h2>
+  <div class="demo">
+    <div class="live">
+      <form id="f" data-draftkeep="demo-nippo" data-draftkeep-ttl="1h">
+        <label>現場名<input name="site" placeholder="例: 本社ビル 3F"></label>
+        <label>区分<select name="kind"><option>定期点検</option><option>修理</option><option>打合せ</option></select></label>
+        <fieldset><legend>使用した道具</legend>
+          <label><input type="checkbox" name="tool" value="脚立"> 脚立</label>
+          <label><input type="checkbox" name="tool" value="発電機"> 発電機</label></fieldset>
+        <label>作業内容<textarea name="report" rows="4" placeholder="ここに何か書いてから、再読み込みしてください"></textarea></label>
+        <label>社内メモ（保存しない欄）<input name="memo" data-draftkeep-ignore></label>
+        <button>送信</button>
+      </form>
+      <p class="status" data-draftkeep-status="demo-nippo" aria-live="polite"></p>
+      <p class="ctl"><button type="button" id="reload">再読み込みして試す</button></p>
+    </div>
+    <div>
+      <ol class="steps">
+        <li>左のフォームに何か入力します。「〇:〇〇 に下書きを保存しました」と出ます。</li>
+        <li>「再読み込みして試す」を押すか、タブを閉じて開き直します。</li>
+        <li>フォームの上に確認が出ます。「続きから入力する」で戻ります。</li>
+        <li>「送信」を押すと下書きが消えます（このデモでは実際には送信しません）。</li>
+      </ol>
+      <pre><code>&lt;form data-draftkeep="demo-nippo" data-draftkeep-ttl="1h"&gt;
+  &lt;input name="site"&gt;
+  &lt;select name="kind"&gt;…&lt;/select&gt;
+  &lt;input type="checkbox" name="tool" value="脚立"&gt;
+  &lt;textarea name="report"&gt;&lt;/textarea&gt;
+  <span class="c">&lt;!-- この欄は保存しない --&gt;</span>
+  &lt;input name="memo" data-draftkeep-ignore&gt;
   &lt;button&gt;送信&lt;/button&gt;
 &lt;/form&gt;
-&lt;p data-draftkeep-status=&quot;demo-nippo&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;</code></pre></section>
+&lt;p data-draftkeep-status="demo-nippo"&gt;&lt;/p&gt;
+&lt;script src="draftkeep.min.js" defer&gt;&lt;/script&gt;</code></pre>
+    </div>
+  </div>
+</section>
 
-<h2 id="screen">画面の例</h2><figure><figcaption>前回の下書きがあるときの表示</figcaption><div class="shot js"><img src="img/bar.png" alt="前回の下書きがあるときの表示" loading="lazy"></div></figure>
-<h2 id="feat">できること</h2><ul><li><code>data-draftkeep="保存名"</code> を付けるだけで動く</li><li>戻す前に確認を出すので、他の内容と勝手に混ざらない</li><li>決める前に入力を始めても、前回の下書きは消えない</li><li>パスワード・カード番号・ワンタイムコード・ファイルは保存しない</li><li>保存期限を過ぎた下書きは、次にページを開いたときに消す</li><li>利用者IDを渡せば、同じ端末でも人ごとに分かれる</li><li>離れるときの確認、保存時刻の表示にも対応</li></ul>
-<h2 id="start">導入のしかた</h2><ol class="start"><li><a href="draftkeep.min.js" download>draftkeep.min.js</a> をダウンロードして、サイトの中に置く</li><li>HTML に次のように書く（ファイル名は、置いたものに合わせる）</li></ol><pre class="solo"><code>&lt;form data-draftkeep=&quot;nippo&quot; data-draftkeep-user=&quot;1024&quot; data-draftkeep-ttl=&quot;12h&quot; method=&quot;post&quot;&gt;
-  &lt;textarea name=&quot;report&quot;&gt;&lt;/textarea&gt;
+<section id="screens">
+  <p class="kicker">SCREENSHOTS</p>
+  <h2>画面の例</h2>
+  <div class="shots">
+    <figure><img src="img/bar.png" alt="フォームの上に「〇:〇〇 に入力していた内容が残っています。」と、続きから入力する・使わないのボタンが出ている" width="1216" height="800" loading="lazy"><figcaption>前回の下書きがあるときは、フォームの上に確認を出します</figcaption></figure>
+    <figure><img src="img/multi.png" alt="下書きが2つあり、「続きから入力する」「〇:〇〇 の内容に戻す」「使わない」の3つのボタンが出ている" width="1216" height="800" loading="lazy"><figcaption>決める前に入力を始めても、前回のぶんは消さずに選べます（最大3つ）</figcaption></figure>
+    <figure><img src="img/restored.png" alt="入力欄に下書きが戻り、下に「下書きを戻しました」と表示されている" width="1216" height="800" loading="lazy"><figcaption>戻したあとは、保存時刻や状態を好きな場所に表示できます</figcaption></figure>
+    <figure><img src="img/english.png" alt="英語で You have unsaved input from … と表示された確認バー" width="1216" height="800" loading="lazy"><figcaption>英語表示と、CSS 変数による色の変更</figcaption></figure>
+  </div>
+</section>
+
+<section id="features">
+  <p class="kicker">FEATURES</p>
+  <h2>機能</h2>
+  <div class="grid">
+    <div class="card"><h3>導入が簡単</h3><ul class="check"><li>属性を1つ付けるだけ</li><li>依存ライブラリなし・1ファイル</li><li>今あるフォームに後付けできる</li><li>CDN・ダウンロード・npm</li></ul></div>
+    <div class="card"><h3>入力内容を守る</h3><ul class="check"><li>入力が止まったら自動保存</li><li>タブ切替・離脱時にも保存</li><li>戻す前に確認（自動・手動も選べる）</li><li>下書きを最大3つまで残して選べる</li></ul></div>
+    <div class="card"><h3>情報を守る</h3><ul class="check"><li>利用者ごとに分離</li><li>保存期限（30分〜数日）</li><li>パスワード・カード番号などは保存しない</li><li>欄・範囲を指定して除外</li><li>CSP（nonce）対応</li></ul></div>
+    <div class="card"><h3>業務フォームに対応</h3><ul class="check"><li>チェックボックス・ラジオ・複数選択</li><li>明細行を増やすフォーム</li><li>fetch での送信・完了ページで消す</li><li>未送信で離れるときの確認</li><li>日本語・英語の表示、文言の差し替え</li></ul></div>
+  </div>
+</section>
+
+<section id="start">
+  <p class="kicker">GET STARTED</p>
+  <h2>導入のしかた</h2>
+  <p class="intro">3つの方法から選べます。業務システムや、外部に接続できない環境では、ファイルを置く方法を使ってください。</p>
+  <div class="tabs" role="tablist" aria-label="導入方法">
+    <button role="tab" aria-selected="true" aria-controls="t-file" id="b-file">ファイルを置く</button>
+    <button role="tab" aria-selected="false" aria-controls="t-cdn" id="b-cdn" tabindex="-1">CDN</button>
+    <button role="tab" aria-selected="false" aria-controls="t-npm" id="b-npm" tabindex="-1">npm</button>
+  </div>
+  <div role="tabpanel" id="t-file" aria-labelledby="b-file">
+    <ol class="steps"><li><a href="draftkeep.min.js" download>draftkeep.min.js</a> をダウンロードして、サイトの中に置きます。</li><li>フォームに <code>data-draftkeep="保存名"</code> を付け、script を1行足します。</li></ol>
+  </div>
+  <div role="tabpanel" id="t-cdn" aria-labelledby="b-cdn" hidden>
+    <pre><code>&lt;script src="https://cdn.jsdelivr.net/gh/monou-jp/draftkeep@1.1.0/dist/draftkeep.min.js" defer&gt;&lt;/script&gt;</code></pre>
+  </div>
+  <div role="tabpanel" id="t-npm" aria-labelledby="b-npm" hidden>
+    <pre><code>npm install github:monou-jp/draftkeep#v1.1.0</code></pre>
+    <pre><code><span class="c">// バンドラーで使う場合（読み込んだ時点で form[data-draftkeep] を探して動きます）</span>
+import DraftKeep from 'draftkeep';</code></pre>
+  </div>
+  <h3 style="margin-top:1.5rem">いちばん小さい例</h3>
+  <pre><code>&lt;form data-draftkeep="nippo" data-draftkeep-user="1024" data-draftkeep-ttl="12h" method="post"&gt;
+  &lt;textarea name="report"&gt;&lt;/textarea&gt;
   &lt;button&gt;送信&lt;/button&gt;
 &lt;/form&gt;
-&lt;p data-draftkeep-status=&quot;nippo&quot;&gt;&lt;/p&gt;
-&lt;script src=&quot;draftkeep.js&quot; defer&gt;&lt;/script&gt;</code></pre>
-<p>ファイルを置かずに、CDN から読み込むこともできます。業務システムや、外部に接続できない環境では、ファイルを置く方法を使ってください。</p><pre class="solo"><code>&lt;script src=&quot;https://cdn.jsdelivr.net/gh/monou-jp/draftkeep@1.0.0/draftkeep.min.js&quot; defer&gt;&lt;/script&gt;</code></pre>
-<h2 id="options">指定できる項目</h2><div class="scroll"><table><thead><tr><th>指定</th><th>既定値</th><th>内容</th></tr></thead><tbody><tr><td><code>data-draftkeep</code></td><td>なし</td><td>保存名。画面ごとに変える（編集画面なら <code>nippo-125</code> のようにIDを含める）</td></tr><tr><td><code>data-draftkeep-user</code></td><td>なし</td><td>利用者ID。<strong>共有端末では必ず指定する</strong></td></tr><tr><td><code>data-draftkeep-ttl</code></td><td><code>24h</code></td><td>保存期限（<code>30m</code> / <code>12h</code> / <code>7d</code>）</td></tr><tr><td><code>data-draftkeep-storage</code></td><td><code>local</code></td><td><code>session</code> にするとタブを閉じたときに消える</td></tr><tr><td><code>data-draftkeep-restore</code></td><td><code>ask</code></td><td><code>auto</code>: 自動で戻す / <code>manual</code>: APIから戻す</td></tr><tr><td><code>data-draftkeep-clear</code></td><td><code>submit</code></td><td><code>success</code>: 送信時には消さず、完了ページで消す</td></tr><tr><td><code>data-draftkeep-warn</code></td><td><code>false</code></td><td>付けると、未送信で離れるときに確認する</td></tr><tr><td><code>data-draftkeep-exclude</code></td><td>なし</td><td>保存しない欄のセレクタ</td></tr><tr><td><code>data-draftkeep-ignore</code>（欄・囲み）</td><td>なし</td><td>その中の欄を保存しない</td></tr></tbody></table></div>
-<h2 id="api">JavaScript から使う</h2><pre class="solo"><code>const d = DraftKeep.get(&#x27;#form&#x27;);
-d.save(); d.restore(); d.discard();
-d.clear();                       // fetch で送信したときは、成功後に呼ぶ
+&lt;p data-draftkeep-status="nippo"&gt;&lt;/p&gt;   <span class="c">&lt;!-- 保存時刻を出す場所（なくてもよい） --&gt;</span>
+&lt;script src="draftkeep.min.js" defer&gt;&lt;/script&gt;</code></pre>
+  <div class="note"><strong>保存名は画面ごとに変えてください。</strong> 編集画面なら <code>nippo-125</code> のように、編集対象のIDを含めます。<strong>共有端末では <code>data-draftkeep-user</code> を必ず指定してください。</strong></div>
+</section>
 
-DraftKeep.clearAll(&#x27;1024&#x27;);      // ログアウト時に、その人の下書きを消す
+<section id="options">
+  <p class="kicker">OPTIONS</p>
+  <h2>指定できる項目</h2>
+  <p class="intro">form の属性で指定します。サイト全体の既定値は <code>window.DRAFTKEEP_CONFIG</code> で、JavaScript から付けるときは <code>DraftKeep.mount(form, {…})</code> の第2引数で指定できます。</p>
+  <div class="scroll"><table>
+    <thead><tr><th>属性</th><th>オプション名</th><th>既定値</th><th>内容</th></tr></thead>
+    <tbody>
+      <tr><td><code>data-draftkeep</code></td><td><code>key</code></td><td>なし</td><td>保存名。画面ごとに変える</td></tr>
+      <tr><td><code>data-draftkeep-user</code></td><td><code>user</code></td><td>なし</td><td>利用者ID。共有端末では必ず指定する</td></tr>
+      <tr><td><code>data-draftkeep-ttl</code></td><td><code>ttl</code></td><td><code>24h</code></td><td>保存期限（<code>30m</code> / <code>12h</code> / <code>7d</code>）</td></tr>
+      <tr><td><code>data-draftkeep-storage</code></td><td><code>storage</code></td><td><code>local</code></td><td><code>session</code> にすると、タブを閉じたときに消える</td></tr>
+      <tr><td><code>data-draftkeep-restore</code></td><td><code>restore</code></td><td><code>ask</code></td><td><code>ask</code>: 確認を出す / <code>auto</code>: 自動で戻す / <code>manual</code>: JavaScript から戻す</td></tr>
+      <tr><td><code>data-draftkeep-clear</code></td><td><code>clear</code></td><td><code>submit</code></td><td><code>success</code>: 送信時には消さず、完了ページで消す</td></tr>
+      <tr><td><code>data-draftkeep-warn</code></td><td><code>warn</code></td><td><code>false</code></td><td>付けると、未送信で離れるときに確認する</td></tr>
+      <tr><td><code>data-draftkeep-exclude</code></td><td><code>exclude</code></td><td>なし</td><td>保存しない欄の CSS セレクタ</td></tr>
+      <tr><td><code>data-draftkeep-delay</code></td><td><code>delay</code></td><td><code>600</code></td><td>入力が止まってから保存するまでのミリ秒</td></tr>
+      <tr><td><code>data-draftkeep-lang</code></td><td><code>lang</code></td><td><code>ja</code></td><td>表示の言語（<code>ja</code> / <code>en</code>）</td></tr>
+      <tr><td>—</td><td><code>text</code></td><td>—</td><td>文言の一部を差し替える（例 <code>{ discard: '破棄' }</code>）</td></tr>
+      <tr><td>—</td><td><code>css</code></td><td><code>true</code></td><td><code>false</code> で確認バーの CSS を差し込まない</td></tr>
+      <tr><td>—</td><td><code>nonce</code></td><td>script の nonce</td><td>CSP 用。差し込む style に付ける nonce</td></tr>
+      <tr><td>—</td><td><code>autoInit</code></td><td><code>true</code></td><td><code>DRAFTKEEP_CONFIG</code> でのみ指定。<code>false</code> で自動で動かさない</td></tr>
+      <tr><td>—</td><td><code>onSave</code> など</td><td>—</td><td><code>onSave</code> / <code>onRestore</code> / <code>onBeforeRestore</code> / <code>onError</code></td></tr>
+    </tbody></table></div>
+  <h3>欄の属性</h3>
+  <div class="scroll"><table><thead><tr><th>属性</th><th>付ける場所</th><th>内容</th></tr></thead><tbody>
+    <tr><td><code>data-draftkeep-ignore</code></td><td>欄・囲み</td><td>その欄、またはその中の欄を保存しない</td></tr>
+    <tr><td><code>data-draftkeep-status="保存名"</code></td><td>任意の要素</td><td>保存時刻・状態を表示する。<code>data-state</code> に <code>saved</code> / <code>restored</code> / <code>error</code> が入る</td></tr>
+    <tr><td><code>data-draftkeep-clear="保存名"</code></td><td>完了ページの要素</td><td>そのページを開いたときに下書きを消す（<code>data-draftkeep-user</code> も合わせる）</td></tr>
+  </tbody></table></div>
+</section>
 
-// 明細行を増やすフォームでは、戻す前に行を用意する
-form.addEventListener(&#x27;draftkeep:beforerestore&#x27;, e =&gt; addRowsFor(e.detail.fields));</code></pre><p>送信エラーで画面が戻る可能性がある場合は <code>data-draftkeep-clear="success"</code> にして、完了ページに <code>&lt;div data-draftkeep-clear="nippo" data-draftkeep-user="1024"&gt;&lt;/div&gt;</code> を置いてください。</p>
-<h2 id="notes">注意点</h2><ul><li><strong>下書きは暗号化されず、その端末のブラウザに残ります。</strong> 病名や相談内容などを扱う画面では、対象の欄を <code>data-draftkeep-ignore</code> で外すか、<code>storage="session"</code> と短い期限を使ってください。導入先の情報管理の決まりも確認してください。</li><li>期限切れの削除は、DraftKeep を読み込むページを開いたときに行います。開かなければ端末に残ります。</li><li>同じ画面を2つのタブで開くと、後から保存したほうが残ります。</li><li><code>type="hidden"</code> は保存しません（CSRFトークンの古い値を戻さないため）。</li></ul>
-<h2 id="env">動作環境</h2><p>Chrome・Edge・Firefox・Safari の最近の版を想定しています。Internet Explorer では動きません。動作確認は Chromium で行っています。ほかのブラウザで使う場合は、公開前に確認してください。</p>
-</main></div><footer class="w"><p>BSD 3-Clause License / 制作: <a href="https://monou.jp">門王</a></p></footer></body></html>
+<section id="api">
+  <p class="kicker">JAVASCRIPT</p>
+  <h2>JavaScript から使う</h2>
+  <pre><code>const d = DraftKeep.get('#form');   <span class="c">// 見つからなければ null</span>
+d.save();          <span class="c">// 今すぐ保存</span>
+d.hasDraft();      <span class="c">// 戻せる下書きがあるか</span>
+d.drafts();        <span class="c">// [{ at, fields }]（0 が最新）</span>
+d.restore(0);      <span class="c">// 戻す → { at, missing }</span>
+d.discard();       <span class="c">// 前回の下書きを使わない</span>
+d.clear();         <span class="c">// 下書きを消す（fetch で送信したときは、成功後に呼ぶ）</span>
+d.destroy();       <span class="c">// 監視をやめる</span>
+
+DraftKeep.mount(form, { key: 'memo', user: 1024, ttl: '2h' });
+DraftKeep.clearAll('1024');        <span class="c">// ログアウト時に、その人の下書きを消す</span>
+DraftKeep.init(container);         <span class="c">// あとから追加した form[data-draftkeep] を動かす</span></code></pre>
+  <h3>イベント</h3>
+  <p>form から発生し、バブリングします。</p>
+  <div class="scroll"><table><thead><tr><th>イベント</th><th>detail</th><th>いつ</th></tr></thead><tbody>
+    <tr><td><code>draftkeep:save</code></td><td><code>{ at }</code></td><td>保存したとき</td></tr>
+    <tr><td><code>draftkeep:beforerestore</code></td><td><code>{ fields, at }</code></td><td>戻す直前（明細行を用意する場面用）</td></tr>
+    <tr><td><code>draftkeep:restore</code></td><td><code>{ at, missing }</code></td><td>戻したとき</td></tr>
+    <tr><td><code>draftkeep:discard</code></td><td><code>{}</code></td><td>「使わない」を選んだとき</td></tr>
+    <tr><td><code>draftkeep:clear</code></td><td><code>{}</code></td><td>下書きを消したとき（送信・リセット・<code>clear()</code>）</td></tr>
+    <tr><td><code>draftkeep:error</code></td><td><code>{ error }</code></td><td>保存できなかったとき（容量不足・プライベートモードなど）</td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="examples">
+  <p class="kicker">EXAMPLES</p>
+  <h2>使用例</h2>
+  <p class="intro">そのまま動くページです。ソースは <a href="https://github.com/monou-jp/draftkeep/tree/main/docs/examples">docs/examples</a> にあります。</p>
+  <div class="grid ex">
+    <div><a class="card" href="examples/fetch.html"><h3>fetch で送信する</h3><p>送信に成功したときだけ下書きを消す</p></a></div>
+    <div><a class="card" href="examples/success.html"><h3>完了ページで消す</h3><p>サーバー側でエラーになって戻っても、下書きが残る</p></a></div>
+    <div><a class="card" href="examples/rows.html"><h3>明細行を増やすフォーム</h3><p>行の数も含めて戻す</p></a></div>
+    <div><a class="card" href="examples/shared.html"><h3>共有端末で人ごとに分ける</h3><p>利用者の切り替えと、ログアウト時の削除</p></a></div>
+    <div><a class="card" href="examples/manual.html"><h3>戻す画面を自分で作る</h3><p><code>drafts()</code> と <code>restore()</code> で独自の画面</p></a></div>
+    <div><a class="card" href="examples/english.html"><h3>English UI</h3><p>英語表示と、確認バーの色の変更</p></a></div>
+  </div>
+</section>
+
+<section id="security">
+  <p class="kicker">SECURITY &amp; PRIVACY</p>
+  <h2>安全性と注意点</h2>
+  <div class="note"><strong>下書きは暗号化されず、その端末のブラウザに残ります。</strong> 病名・相談内容・マイナンバーなどを扱う画面では、その欄を <code>data-draftkeep-ignore</code> で外すか、<code>data-draftkeep-storage="session"</code> と短い期限を使ってください。導入先の情報管理の決まりも確認してください。</div>
+  <div class="grid">
+    <div class="card"><h3>保存しないもの</h3><p><code>password</code> / <code>hidden</code> / <code>file</code> の欄、<code>autocomplete</code> が <code>cc-*</code>・<code>one-time-code</code>・<code>current-password</code>・<code>new-password</code> の欄。hidden を保存しないのは、CSRF トークンの古い値を戻さないためです。</p></div>
+    <div class="card"><h3>サーバーに送らない</h3><p>保存先は localStorage（または sessionStorage）だけです。外部への通信は一切しません。</p></div>
+    <div class="card"><h3>表示は安全に</h3><p>文言は <code>textContent</code> で書き込み、HTML として解釈しません。保存内容は形を確かめてから使い、欄の種類が変わっていれば戻しません。</p></div>
+    <div class="card"><h3>期限と削除</h3><p>期限切れの下書きは、DraftKeep を読み込むページを開いたときに消えます。開かなければ端末に残るので、ログアウト時の <code>clearAll()</code> も使ってください。</p></div>
+  </div>
+  <p>脆弱性を見つけた場合は、<a href="https://github.com/monou-jp/draftkeep/security/advisories/new">非公開で報告</a>してください。詳しくは <a href="https://github.com/monou-jp/draftkeep/blob/main/SECURITY.md">SECURITY.md</a> を参照してください。</p>
+</section>
+
+<section id="faq">
+  <p class="kicker">FAQ</p>
+  <h2>よくある質問</h2>
+  <details><summary>同じ画面を2つのタブで開いたら？</summary><p>後から保存したほうが残ります。保存名が同じなので、同じ下書きを共有します。</p></details>
+  <details><summary>送信エラーでページが戻ってきたら、下書きは消えていませんか？</summary><p>既定では送信した時点で消します。サーバー側の入力チェックで戻る可能性があるときは <code>data-draftkeep-clear="success"</code> にして、完了ページに <code>&lt;div data-draftkeep-clear="保存名" data-draftkeep-user="…"&gt;</code> を置いてください。</p></details>
+  <details><summary>React / Vue などでも使えますか？</summary><p>DOM の form を直接扱うため、画面を描き終えたあとに <code>DraftKeep.mount(formElement, { key: '…' })</code> を呼び、外すときに <code>destroy()</code> を呼んでください。戻した値は <code>input</code> / <code>change</code> イベントで通知するので、多くの場合そのまま状態に反映されます。</p></details>
+  <details><summary>WYSIWYG エディタ（contenteditable）の内容も保存できますか？</summary><p>保存するのはフォームの欄（input / textarea / select）だけです。エディタが内容を textarea などに書き戻す作りなら、その欄が保存されます。</p></details>
+  <details><summary>保存できる量は？</summary><p>ブラウザの localStorage の容量（多くは 1 サイトあたり 5MB 程度）までです。保存できなかったときは <code>draftkeep:error</code> イベントと、状態表示の <code>data-state="error"</code> で分かります。</p></details>
+  <details><summary>Internet Explorer では動きますか？</summary><p>動きません。Chrome・Edge・Firefox・Safari の最近の版を想定しています。</p></details>
+</section>
+
+</main>
+
+<footer><div class="w">
+  <p>DraftKeep v1.1.0 ／ <a href="https://github.com/monou-jp/draftkeep">GitHub</a> ／ <a href="https://github.com/monou-jp/draftkeep/blob/main/CHANGELOG.md">変更履歴</a> ／ <a href="https://github.com/monou-jp/draftkeep/blob/main/LICENSE">BSD 3-Clause License</a></p>
+  <p>制作: <a href="https://monou.jp">門王</a> ／ 写真: <a href="https://unsplash.com/@silverkblack?utm_source=draftkeep&amp;utm_medium=referral">Vitaly Gariev</a>（<a href="https://unsplash.com/?utm_source=draftkeep&amp;utm_medium=referral">Unsplash</a>）</p>
+</div></footer>
+
+<script>
+document.getElementById('reload').addEventListener('click', function () { location.reload(); });
+// デモなので実際には送信せず、送信したものとして下書きを消す
+document.getElementById('f').addEventListener('submit', function (e) {
+  e.preventDefault();
+  DraftKeep.get(this).clear();
+  this.reset();
+  document.querySelector('[data-draftkeep-status="demo-nippo"]').textContent = '送信したものとして、下書きを消しました';
+});
+// 導入方法のタブ
+(function () {
+  var tabs = [].slice.call(document.querySelectorAll('[role=tab]'));
+  function select(t) {
+    tabs.forEach(function (x) {
+      var on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+    });
+    t.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { select(t); });
+    t.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') select(tabs[(i + 1) % tabs.length]);
+      if (e.key === 'ArrowLeft') select(tabs[(i + tabs.length - 1) % tabs.length]);
+    });
+  });
+})();
+</script>
+</body></html>

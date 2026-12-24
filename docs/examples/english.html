@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English UI | DraftKeep examples</title><link rel="stylesheet" href="style.css"><link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<style>.draftkeep-bar{--draftkeep-bg:#eef5f8;--draftkeep-line:#0b5c7a;--draftkeep-fg:#0b3d52}</style>
+<script src="../draftkeep.js" defer></script></head><body>
+<header><div class="w"><p><a href="../#examples">DraftKeep examples</a></p><h1>English UI and custom colors</h1></div></header>
+<main class="w">
+<p class="note">Add <code>data-draftkeep-lang="en"</code> for English messages. The colors of the restore bar can be changed with CSS custom properties.</p>
+<form data-draftkeep="example-en" data-draftkeep-lang="en" data-draftkeep-ttl="2h">
+  <label>Subject<input name="subject"></label>
+  <label>Message<textarea name="message" rows="5"></textarea></label>
+  <fieldset><legend>Priority</legend>
+    <label><input type="radio" name="priority" value="low" checked> Low</label>
+    <label><input type="radio" name="priority" value="high"> High</label></fieldset>
+  <button>Send</button>
+</form>
+<p class="status" data-draftkeep-status="example-en" aria-live="polite"></p>
+<p>Type something and reload the page.</p>
+<h2>Code</h2>
+<pre class="log">&lt;form data-draftkeep="contact" data-draftkeep-lang="en"&gt;…&lt;/form&gt;
+
+/* restore bar colors */
+.draftkeep-bar {
+  --draftkeep-bg: #eef5f8;
+  --draftkeep-line: #0b5c7a;
+  --draftkeep-fg: #0b3d52;
+}</pre>
+</main>
+</body></html>

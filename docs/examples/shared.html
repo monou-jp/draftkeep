@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>共有端末で人ごとに分ける | DraftKeep の使用例</title><link rel="stylesheet" href="style.css"><link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<script>
+  // 実際にはサーバーがログイン中の利用者 ID を書き出す。ここでは URL の ?user= を使う
+  var USER = new URLSearchParams(location.search).get('user') === 'suzuki' ? 'suzuki' : 'sato';
+  window.DRAFTKEEP_CONFIG = { user: USER, ttl: '8h' };
+</script>
+<script src="../draftkeep.js" defer></script></head><body>
+<header><div class="w"><p><a href="../#examples">DraftKeep の使用例</a></p><h1>共有端末で人ごとに分ける</h1></div></header>
+<main class="w">
+<p class="note">同じ端末をほかの人も使う場合は、利用者 ID を渡します。ほかの人の下書きは出ません。ログアウトのときは <code>DraftKeep.clearAll(利用者ID)</code> で、その人の下書きを消します。</p>
+<p>ログイン中: <strong id="who"></strong>　<a href="?user=sato">佐藤さんに切り替え</a> / <a href="?user=suzuki">鈴木さんに切り替え</a></p>
+<form data-draftkeep="example-shared">
+  <label>引き継ぎメモ<textarea name="handover" rows="5"></textarea></label>
+  <button>登録</button>
+</form>
+<p class="status" data-draftkeep-status="example-shared" aria-live="polite"></p>
+<p><button type="button" class="sub" id="logout">ログアウト（この人の下書きを消す）</button> <span id="msg" aria-live="polite"></span></p>
+<h2>コード</h2>
+<pre class="log">&lt;script&gt;
+  // サーバー側で、ログイン中の利用者 ID を書き出す（エスケープを忘れずに）
+  window.DRAFTKEEP_CONFIG = { user: '1024', ttl: '8h' };
+&lt;/script&gt;
+&lt;script src="draftkeep.min.js" defer&gt;&lt;/script&gt;
+
+// ログアウトのとき
+DraftKeep.clearAll('1024');</pre>
+</main>
+<script>
+document.getElementById('who').textContent = USER === 'suzuki' ? '鈴木さん' : '佐藤さん';
+document.getElementById('logout').addEventListener('click', function () {
+  DraftKeep.clearAll(USER);
+  document.querySelector('[name=handover]').value = '';
+  document.getElementById('msg').textContent = '下書きを消しました（デモ）';
+});
+</script>
+</body></html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>fetch で送信する | DraftKeep の使用例</title><link rel="stylesheet" href="style.css"><link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<script src="../draftkeep.js" defer></script></head><body>
+<header><div class="w"><p><a href="../#examples">DraftKeep の使用例</a></p><h1>fetch で送信する</h1></div></header>
+<main class="w">
+<p class="note">fetch などで送信する画面では、送信イベントで <code>preventDefault()</code> を呼ぶので、DraftKeep は下書きを消しません。<strong>送信に成功したときだけ</strong> <code>clear()</code> を呼びます。失敗したときは下書きが残ります。</p>
+<form id="contact" data-draftkeep="example-fetch" data-draftkeep-ttl="1h">
+  <label>件名<input name="subject" required></label>
+  <label>内容<textarea name="body" rows="5" required></textarea></label>
+  <label><input type="checkbox" name="fail"> 送信を失敗させる（試す用）</label>
+  <button>送信</button>
+</form>
+<p class="status" data-draftkeep-status="example-fetch" aria-live="polite"></p>
+<div class="log" id="log" aria-live="polite"></div>
+<h2>コード</h2>
+<pre class="log">form.addEventListener('submit', async (e) =&gt; {
+  e.preventDefault();                      // DraftKeep はこの送信では消さない
+  const res = await fetch('/api/contact', { method: 'POST', body: new FormData(form) });
+  if (res.ok) DraftKeep.get(form).clear(); // 成功したときだけ消す
+});</pre>
+</main>
+<script>
+document.getElementById('contact').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var form = this, log = document.getElementById('log');
+  log.textContent = '送信中…';
+  // 実際には fetch で送る。ここでは 0.6 秒後に結果を返すだけ
+  setTimeout(function () {
+    if (form.fail.checked) { log.textContent = '送信に失敗しました。下書きは残っています。再読み込みしても戻せます。'; return; }
+    DraftKeep.get(form).clear();
+    form.reset();
+    log.textContent = '送信しました。下書きを消しました。';
+  }, 600);
+});
+</script>
+</body></html>

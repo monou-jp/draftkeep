@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>明細行を増やすフォーム | DraftKeep の使用例</title><link rel="stylesheet" href="style.css"><link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<script src="../draftkeep.js" defer></script></head><body>
+<header><div class="w"><p><a href="../#examples">DraftKeep の使用例</a></p><h1>明細行を増やすフォーム</h1></div></header>
+<main class="w">
+<p class="note">行を追加できるフォームでは、ページを開き直すと行が 1 つに戻ります。<code>draftkeep:beforerestore</code> で、戻す前に下書きの行数ぶん行を用意します。</p>
+<form id="expense" data-draftkeep="example-rows" data-draftkeep-ttl="7d">
+  <label>申請者<input name="applicant"></label>
+  <table><thead><tr><th>日付</th><th>内容</th><th>金額</th></tr></thead><tbody id="rows"></tbody></table>
+  <button type="button" class="sub" id="add">行を追加</button>
+  <button>申請</button>
+</form>
+<p class="status" data-draftkeep-status="example-rows" aria-live="polite"></p>
+<p>行を増やして入力し、再読み込みして「続きから入力する」を押すと、行の数も戻ります。</p>
+<h2>コード</h2>
+<pre class="log">form.addEventListener('draftkeep:beforerestore', (e) =&gt; {
+  // 下書きにある「amount」欄の数だけ行を用意する
+  const need = e.detail.fields.filter(f =&gt; f[0] === 'amount').length;
+  while (rows.children.length &lt; need) addRow();
+});</pre>
+</main>
+<script>
+var rows = document.getElementById('rows');
+function addRow() {
+  var tr = document.createElement('tr');
+  tr.innerHTML = '<td><input type="date" name="date" aria-label="日付"></td><td><input name="item" aria-label="内容"></td><td><input name="amount" inputmode="numeric" aria-label="金額"></td>';
+  rows.appendChild(tr);
+}
+addRow();
+document.getElementById('add').addEventListener('click', addRow);
+document.getElementById('expense').addEventListener('draftkeep:beforerestore', function (e) {
+  var need = e.detail.fields.filter(function (f) { return f[0] === 'amount'; }).length;
+  while (rows.children.length < need) addRow();
+});
+</script>
+</body></html>

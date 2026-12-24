@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>完了ページで消す | DraftKeep の使用例</title><link rel="stylesheet" href="style.css"><link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<script src="../draftkeep.js" defer></script></head><body>
+<header><div class="w"><p><a href="../#examples">DraftKeep の使用例</a></p><h1>完了ページで消す</h1></div></header>
+<main class="w">
+<p class="note">サーバー側の入力チェックでエラーになり、画面が戻ってくることがあるフォームでは、送信したときには下書きを消さず、<strong>完了ページを開いたときに消します</strong>。<code>data-draftkeep-clear="success"</code> を付け、完了ページに目印を置きます。</p>
+<form id="apply" action="done.html" method="post" data-draftkeep="example-apply" data-draftkeep-user="demo-user" data-draftkeep-clear="success" data-draftkeep-warn>
+  <label>氏名<input name="name" autocomplete="name"></label>
+  <label>申請の理由<textarea name="reason" rows="4"></textarea></label>
+  <label>カード番号（保存しない欄の例）<input name="card" autocomplete="cc-number" inputmode="numeric"></label>
+  <button>申請する</button>
+</form>
+<p class="status" data-draftkeep-status="example-apply" aria-live="polite"></p>
+<p>入力してから「戻る」で戻ったり、再読み込みしたりしても、下書きが残ります。<code>data-draftkeep-warn</code> を付けているので、未送信で離れようとすると確認が出ます。</p>
+<h2>フォーム側</h2>
+<pre class="log">&lt;form action="/apply" method="post"
+      data-draftkeep="apply" data-draftkeep-user="1024"
+      data-draftkeep-clear="success" data-draftkeep-warn&gt;</pre>
+<h2>完了ページ側</h2>
+<pre class="log">&lt;div data-draftkeep-clear="apply" data-draftkeep-user="1024"&gt;&lt;/div&gt;
+&lt;script src="draftkeep.min.js" defer&gt;&lt;/script&gt;</pre>
+</main>
+<script>
+// デモ用: GitHub Pages では POST できず、GET だと入力内容が URL に載るため、送信の代わりに完了ページへ移る。
+// DraftKeep より後に登録するので、DraftKeep は通常の送信として扱う（clear="success" なので下書きは残す）
+document.addEventListener('DOMContentLoaded', function () {
+  window.addEventListener('submit', function (e) {
+    if (e.target.id !== 'apply') return;
+    e.preventDefault();
+    location.href = 'done.html';
+  });
+});
+</script>
+</body></html>

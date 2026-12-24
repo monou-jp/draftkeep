@@ -1,3 +1,9 @@
 * text=auto eol=lf
 *.bat text eol=crlf
 *.png binary
+*.jpg binary
+
+# 生成物は差分表示を省略し、GitHub の言語統計から外す
+dist/** linguist-generated=true -diff
+docs/draftkeep.js linguist-generated=true -diff
+docs/draftkeep.min.js linguist-generated=true -diff

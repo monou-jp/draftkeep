@@ -1,20 +1,41 @@
 {
   "name": "draftkeep",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "書きかけのフォームを自動で保存し、あとから戻せるライブラリ",
-  "main": "draftkeep.js",
-  "unpkg": "draftkeep.min.js",
-  "jsdelivr": "draftkeep.min.js",
+  "keywords": [
+    "form",
+    "draft",
+    "autosave",
+    "localStorage",
+    "restore",
+    "下書き",
+    "フォーム"
+  ],
+  "main": "dist/draftkeep.js",
+  "types": "dist/draftkeep.d.ts",
+  "unpkg": "dist/draftkeep.min.js",
+  "jsdelivr": "dist/draftkeep.min.js",
   "files": [
-    "draftkeep.js",
-    "draftkeep.min.js"
+    "dist/"
   ],
   "scripts": {
-    "test": "node --test"
+    "build": "node scripts/build.mjs",
+    "test": "node --test",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0",
+    "terser": "^5.39.0"
+  },
+  "engines": {
+    "node": ">=20"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/monou-jp/draftkeep.git"
+  },
+  "bugs": {
+    "url": "https://github.com/monou-jp/draftkeep/issues"
   },
   "homepage": "https://monou-jp.github.io/draftkeep/",
   "author": "門王 (https://monou.jp)",

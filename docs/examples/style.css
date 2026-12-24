@@ -1,0 +1,18 @@
+:root{--ink:#1b2a36;--sub:#526371;--line:#d3dbe2;--soft:#f3f6f8;--key:#0b5c7a}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#fff;font:16px/1.8 "Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif}
+header{background:var(--key);color:#fff;padding:1.2rem 0}header a{color:#fff}header p{margin:0;font-size:.92rem}
+.w{max-width:46rem;margin:0 auto;padding:0 16px}
+h1{font-size:1.5rem;margin:.2rem 0 0;line-height:1.4}h2{font-size:1.15rem;margin:2rem 0 .6rem}
+main{padding:1.5rem 0 3rem}
+label{display:block;margin:0 0 .9rem;font-weight:700}
+input:not([type=checkbox]):not([type=radio]),textarea,select{display:block;width:100%;font:inherit;font-weight:400;padding:.45rem .6rem;border:1px solid #8a95a3;border-radius:.35rem;background:#fff;color:inherit;margin-top:.2rem}
+fieldset{border:1px solid var(--line);border-radius:.35rem;margin:0 0 .9rem}fieldset label{display:inline-block;font-weight:400;margin-right:1rem}
+button{font:inherit;padding:.4rem 1rem;border:1px solid var(--key);background:var(--key);color:#fff;border-radius:.35rem;cursor:pointer;margin:0 .3rem .4rem 0}
+button.sub{background:#fff;color:var(--key)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
+.status{color:var(--sub);font-size:.92rem;min-height:1.8em}.status[data-state=error]{color:#b3261e;font-weight:700}
+.note{background:var(--soft);border-left:4px solid var(--key);padding:.6rem 1rem;margin:0 0 1.2rem}
+.log{background:#16222c;color:#e8eef3;font:.85rem/1.7 Consolas,Menlo,monospace;padding:.6rem 1rem;border-radius:.4rem;white-space:pre-wrap;min-height:3em}
+table{border-collapse:collapse;width:100%;margin:0 0 .8rem;table-layout:fixed}td,th{border:1px solid var(--line);padding:.3rem .4rem;text-align:left}td input{margin:0!important}
+.picker{border:1px solid #d9a400;background:#fff8e1;border-radius:.4rem;padding:.6rem 1rem;margin:0 0 1rem}.picker ul{margin:.3rem 0;padding-left:1.2rem}

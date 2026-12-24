@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>戻す画面を自分で作る | DraftKeep の使用例</title><link rel="stylesheet" href="style.css"><link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<script src="../draftkeep.js" defer></script></head><body>
+<header><div class="w"><p><a href="../#examples">DraftKeep の使用例</a></p><h1>戻す画面を自分で作る</h1></div></header>
+<main class="w">
+<p class="note"><code>data-draftkeep-restore="manual"</code> にすると、確認バーを出しません。<code>drafts()</code> で下書きの一覧を取り、自分の画面から <code>restore(番号)</code> を呼びます。</p>
+<div id="picker" class="picker" hidden><strong>保存された下書き</strong><ul id="list"></ul><button type="button" class="sub" id="drop">すべて使わない</button></div>
+<form id="memo" data-draftkeep="example-manual" data-draftkeep-restore="manual">
+  <label>タイトル<input name="title"></label>
+  <label>本文<textarea name="body" rows="6"></textarea></label>
+  <button>保存</button>
+</form>
+<p class="status" data-draftkeep-status="example-manual" aria-live="polite"></p>
+<p>入力して再読み込みし、もう一度入力して再読み込みすると、下書きが 2 つ並びます（最大 3 つ）。</p>
+<h2>コード</h2>
+<pre class="log">const keeper = DraftKeep.get('#memo');
+keeper.drafts().forEach((d, i) =&gt; {
+  // d.at: 保存時刻 / d.fields: [name, 番号, 種類, 値]
+  addButton(new Date(d.at).toLocaleString(), () =&gt; keeper.restore(i));
+});
+dropButton.onclick = () =&gt; keeper.discard();</pre>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var keeper = DraftKeep.get('#memo'), list = document.getElementById('list'), picker = document.getElementById('picker');
+  if (!keeper || !keeper.hasDraft()) return;
+  keeper.drafts().forEach(function (d, i) {
+    var title = (d.fields.filter(function (f) { return f[0] === 'title'; })[0] || [])[3] || '（タイトルなし）';
+    var li = document.createElement('li'), b = document.createElement('button');
+    b.type = 'button'; b.className = 'sub';
+    b.textContent = new Date(d.at).toLocaleString() + '「' + title + '」を戻す';
+    b.addEventListener('click', function () { keeper.restore(i); picker.hidden = true; });
+    li.appendChild(b); list.appendChild(li);
+  });
+  document.getElementById('drop').addEventListener('click', function () { keeper.discard(); picker.hidden = true; });
+  picker.hidden = false;
+});
+</script>
+</body></html>
